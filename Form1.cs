@@ -48,11 +48,21 @@ namespace BiblioGest
         private void btnadherents_Click(object sender, EventArgs e)
         {
             ActiverBouton(btnAdherents);
+            panelPrincipal.Controls.Clear();
+
+            UcAdherents page = new UcAdherents();
+            page.Dock = DockStyle.Fill;
+            panelPrincipal.Controls.Add(page);
         }
 
         private void btnEmprunts_Click(object sender, EventArgs e)
         {
+            ActiverBouton(btnEmprunts);
+            panelPrincipal.Controls.Clear();
 
+            UcEmprunts page = new UcEmprunts();
+            page.Dock = DockStyle.Fill;
+            panelPrincipal.Controls.Add(page);
         }
 
         private void btnLivres_Click(object sender, EventArgs e)
@@ -107,8 +117,13 @@ namespace BiblioGest
             BiblioGest.Data.Database db = new BiblioGest.Data.Database();
 
             int nombre = db.GetNombreLivres();
-
             lblNombreLivres.Text = nombre.ToString();
+
+            int nombreCategories = db.GetNombreCategories();
+            lblNombreCategories.Text = nombreCategories.ToString();
+
+            int nombreAdherents = db.GetNombreAdherents();
+            LblNombreAdherents.Text = nombreAdherents.ToString();
         }
         private void ActiverBouton(Button boutonActif)
         {

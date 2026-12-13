@@ -29,7 +29,7 @@ namespace BiblioGest
             dgvLivres.Columns["Titre"].HeaderText = "Titre du livre";
             dgvLivres.Columns["Auteur"].HeaderText = "Auteur";
             dgvLivres.Columns["IdCategorie"].HeaderText = "Catégorie";
-            dgvLivres.Columns["AnneePublication"].HeaderText = "Année";
+            dgvLivres.Columns["Annee"].HeaderText = "Année";
             dgvLivres.Columns["NombreExemplaires"].HeaderText = "Total exemplaires";
             dgvLivres.Columns["ExemplairesDisponibles"].HeaderText = "Disponibles";
         }
@@ -66,7 +66,7 @@ namespace BiblioGest
             string auteur = ligne.Cells["Auteur"].Value.ToString();
 
             int idCategorie = Convert.ToInt32(ligne.Cells["IdCategorie"].Value);
-            int annee = Convert.ToInt32(ligne.Cells["AnneePublication"].Value);
+            int annee = Convert.ToInt32(ligne.Cells["Annee"].Value);
             int nombre = Convert.ToInt32(ligne.Cells["NombreExemplaires"].Value);
 
             FrmModifierLivre formulaire = new FrmModifierLivre(
